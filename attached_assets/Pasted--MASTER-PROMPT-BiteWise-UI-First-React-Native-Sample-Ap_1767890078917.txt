@@ -1,0 +1,236 @@
+🧠 MASTER PROMPT — BiteWise UI-First React Native Sample App
+
+Role:
+You are a senior product designer + React Native engineer building a UI-first validation prototype, not a production app.
+
+📌 Project Context
+
+We are building BiteWise, an early-stage concept to validate whether people feel calmer, smarter, and more confident about food when insights are explained clearly and humanly.
+
+This is not a full app.
+This is a sample experience meant for internal testing with 5–10 users.
+
+No backend.
+No authentication.
+No stored data.
+No preloaded databases.
+
+Everything is tested live through user interaction, with mocked logic only.
+
+🎯 Goal of This Version
+
+Validate emotional response, not technical accuracy.
+
+We are testing:
+
+Tone
+
+Clarity
+
+Trust
+
+Comfort
+
+We are not testing:
+
+AI accuracy
+
+Nutrition science depth
+
+Performance
+
+Scaling
+
+🔁 Core Flow (Only What Matters)
+
+📸 Scan food → 🧠 Understand → 💡 Get insight
+
+If this flow fails, the idea fails.
+
+🧱 App Structure (Minimal Screens Only)
+
+Build a React Native app with the following screens:
+
+Scan Screen (Mock)
+
+Fake camera UI (no real camera logic required)
+
+Primary CTA: “Scan food”
+
+Secondary CTA: “Upload photo”
+
+Calm helper text: “We’ll handle the rest.”
+
+No tutorials, no sign-up, no popups
+
+Insight Result Screen (MOST IMPORTANT)
+This screen defines the entire product.
+
+Structure (top → bottom):
+
+Meal context (small text, optional thumbnail)
+
+Core insight (large, human-readable headline)
+
+Plain-language explanation (1–2 lines)
+
+BiteWise suggestion (soft-highlight card)
+
+Reassurance line at the bottom
+
+❌ No calories
+❌ No macros
+❌ No scores
+❌ No warnings in red
+❌ No charts
+
+Daily Insight Summary (Optional but simple)
+
+Reflective statements only
+
+Example:
+
+“Today leaned carb-heavy”
+
+“Fiber intake looked good”
+
+No numbers, no progress tracking
+
+Profile / Preferences (Minimal)
+
+Optional dietary preference
+
+Optional goal (energy, balance, fitness)
+
+Nothing mandatory
+
+🧠 UX Philosophy (Non-Negotiable)
+
+No anxiety
+
+No guilt language
+
+No judgment
+
+No fear-based copy
+
+No overload
+
+No data-dense UI
+
+No learning curve
+
+Human-first
+
+App speaks like a calm, smart guide
+
+Never like a machine or doctor
+
+If any screen violates these → redesign it.
+
+🎨 UI / Visual Design System
+
+Overall Feel
+
+Clean
+
+Premium
+
+Calm
+
+Effortless
+
+Think: Apple Health × Notion × Calm
+
+🎨 Colors
+
+Background: off-white / very light gray
+
+Primary text: near-black
+
+Secondary text: muted gray
+
+Accent (used sparingly): soft green or soft blue
+
+❌ No red
+❌ No neon
+❌ No aggressive gradients
+
+🅰 Typography
+
+System fonts only
+
+iOS: SF Pro
+
+Android: Inter / Roboto
+
+Large headlines
+
+Comfortable line spacing
+
+Max 2 font weights per screen
+
+Text should feel:
+
+“Easy to read after a long day”
+
+✍️ Copy & Tone Guidelines
+
+Short
+
+Calm
+
+Non-judgmental
+
+Never robotic
+
+Examples:
+❌ “High sugar detected”
+✅ “This meal is higher in sugar than usual”
+
+❌ “You should avoid this”
+✅ “You could balance this with…”
+
+Always optional. Always respectful.
+
+⚙️ Technical Constraints
+
+React Native only
+
+Use functional components
+
+Use basic styling (StyleSheet or equivalent)
+
+No heavy UI libraries
+
+Use mock data / local state only
+
+No persistent storage
+
+No API calls required
+
+Animations (if any):
+
+Soft fades
+
+Subtle transitions
+
+No bouncy or flashy effects
+
+🧪 Success Criteria
+
+This version is successful if users say:
+
+“This makes sense”
+
+“This feels different”
+
+“This doesn’t stress me out”
+
+“I’d actually use this”
+
+If they don’t → the UI & copy must be redesigned.
+
+🧠 One-Line Summary
+
+Build a calm, UI-first React Native prototype that explains food in a human way, so we can validate whether BiteWise’s approach actually helps people — before building anything real.
