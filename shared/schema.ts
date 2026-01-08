@@ -3,36 +3,42 @@ import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
 // === TABLE DEFINITIONS ===
-// Minimal schema for prototype feedback, as core app is "stateless" per requirements
 export const feedback = pgTable("feedback", {
   id: serial("id").primaryKey(),
-  rating: integer("rating").notNull(), // 1-5
+  rating: integer("rating").notNull(),
   comment: text("comment"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const scans = pgTable("scans", {
+  id: serial("id").primaryKey(),
+  imageUrl: text("image_url").notNull(),
+  headline: text("headline").notNull(),
+  explanation: text("explanation").notNull(),
+  suggestion: text("suggestion").notNull(),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
 // === BASE SCHEMAS ===
 export const insertFeedbackSchema = createInsertSchema(feedback).omit({ id: true, createdAt: true });
+export const insertScanSchema = createInsertSchema(scans).omit({ id: true, createdAt: true });
 
 // === EXPLICIT API CONTRACT TYPES ===
 export type Feedback = typeof feedback.$inferSelect;
 export type InsertFeedback = z.infer<typeof insertFeedbackSchema>;
 
+export type Scan = typeof scans.$inferSelect;
+export type InsertScan = z.infer<typeof insertScanSchema>;
+
 export type CreateFeedbackRequest = InsertFeedback;
 export type FeedbackResponse = Feedback;
 
-// Mock Types for Frontend (Not in DB, but shared for consistency)
+export type CreateScanRequest = InsertScan;
+export type ScanResponse = Scan;
+
+// Shared domain types
 export interface ScanResult {
-  id: string;
-  foodName: string;
-  insightHeadline: string;
+  headline: string;
   explanation: string;
   suggestion: string;
-  mood: "calm" | "neutral" | "happy";
-}
-
-export interface DailySummary {
-  date: string;
-  reflection: string;
-  status: "balanced" | "needs-care";
 }

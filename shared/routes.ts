@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { insertFeedbackSchema, feedback } from './schema';
+import { insertFeedbackSchema, feedback, scans, insertScanSchema } from './schema';
 
 // ============================================
 // SHARED ERROR SCHEMAS
@@ -32,25 +32,30 @@ export const api = {
       },
     },
     list: {
-        method: 'GET' as const,
-        path: '/api/feedback',
-        responses: {
-            200: z.array(z.custom<typeof feedback.$inferSelect>()),
-        }
+      method: 'GET' as const,
+      path: '/api/feedback',
+      responses: {
+        200: z.array(z.custom<typeof feedback.$inferSelect>()),
+      }
     }
   },
-  // Mock endpoints for "Scan" (optional, can be client-side)
-  scan: {
+  scans: {
     analyze: {
       method: 'POST' as const,
-      path: '/api/scan/analyze',
-      input: z.object({}), // Dummy input
+      path: '/api/scans/analyze',
+      input: z.object({
+        image: z.string(), // Base64 image
+      }),
       responses: {
-        200: z.object({
-            headline: z.string(),
-            explanation: z.string(),
-            suggestion: z.string()
-        })
+        200: z.custom<typeof scans.$inferSelect>(),
+        400: errorSchemas.validation,
+      }
+    },
+    list: {
+      method: 'GET' as const,
+      path: '/api/scans',
+      responses: {
+        200: z.array(z.custom<typeof scans.$inferSelect>()),
       }
     }
   }
@@ -76,3 +81,5 @@ export function buildUrl(path: string, params?: Record<string, string | number>)
 // ============================================
 export type FeedbackInput = z.infer<typeof api.feedback.create.input>;
 export type FeedbackResponse = z.infer<typeof api.feedback.create.responses[201]>;
+export type ScanInput = z.infer<typeof api.scans.analyze.input>;
+export type ScanResponse = z.infer<typeof api.scans.analyze.responses[200]>;
